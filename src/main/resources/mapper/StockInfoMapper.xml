@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.StockInfoMapper">
+
+    <!-- 库存信息结果映射 -->
+    <resultMap id="StockInfoResultMap" type="com.example.entity.StockInfo">
+        <id column="stock_id" property="stockId"/>
+        <result column="product_id" property="productId"/>
+        <result column="product_name" property="productName"/>
+        <result column="stock_count" property="stockCount"/>
+        <result column="locked_count" property="lockedCount"/>
+        <result column="available_count" property="availableCount"/>
+        <result column="min_stock" property="minStock"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 根据商品ID查询库存信息 -->
+    <select id="selectByProductId" parameterType="java.lang.Long" resultMap="StockInfoResultMap">
+        SELECT 
+            stock_id,
+            product_id,
+            product_name,
+            stock_count,
+            locked_count,
+            available_count,
+            min_stock,
+            status,
+            create_time,
+            update_time
+        FROM stock_info
+        WHERE product_id = #{productId}
+    </select>
+
+</mapper>
